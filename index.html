@@ -3,265 +3,113 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Makeathon 2025 — The Ultimate Med-Tech Hackathon</title>
+  <title>MED-AI-THON 2025 — The Ultimate Med-Tech Hackathon</title>
+  <link rel="icon" href="data:,">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/7c1a9f5e2f.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="styles.css">
 
-
-   <link rel="icon" href="data:,">
-
-   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-
-   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-
-   <script src="https://kit.fontawesome.com/7c1a9f5e2f.js" crossorigin="anonymous"></script>
-
-  <style>
-    :root{
-      --bg: #ffffff;
-      --accent: #5b21b6;
-      --accent-2: #2b6df6;
-      --muted: #6b7280;
-      --card-shadow: 0 8px 24px rgba(91,33,182,0.08);
-      --glass: rgba(255,255,255,0.6);
-      --radius: 14px;
-      --gradient: linear-gradient(135deg,var(--accent),var(--accent-2));
-      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-    }
-
-
-    *{box-sizing:border-box}
-    html,body{height:100%;margin:0;background:var(--bg);color:#111}
-    img{max-width:100%;display:block}
-    a{color:inherit;text-decoration:none}
-
-
-    body{opacity:0;transform:scale(1.02);transition:opacity .6s ease, transform .6s ease}
-    body.loaded{opacity:1;transform:none}
-
-
-    header{position:fixed;top:0;left:0;right:0;z-index:60;padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
-    .nav-inner{width:100%;max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:16px}
-    .brand{display:flex;align-items:center;gap:12px}
-    .logo{width:44px;height:44px;border-radius:10px;background:var(--gradient);box-shadow:0 6px 18px rgba(43,109,246,0.12);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
-    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
-    nav a{padding:8px 10px;border-radius:8px;transition:all .25s}
-    nav a:hover{background:rgba(91,33,182,0.06);transform:translateY(-2px)}
-
-
-    header.scrolled{backdrop-filter: blur(6px);background:rgba(255,255,255,0.6);box-shadow:0 6px 22px rgba(16,24,40,0.06)}
-
-
-    .hero{min-height:92vh;display:flex;align-items:center;margin-top:80px;position:relative;overflow:hidden}
-    .hero-inner{width:100%;max-width:1200px;margin:0 auto;padding:60px 24px;display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center}
-    .hero h1{font-size:clamp(28px,5vw,48px);line-height:1.02;margin:0;color:var(--accent);font-weight:800}
-    .hero p{margin:14px 0 22px;color:var(--muted);font-size:1.05rem}
-    .cta{display:inline-flex;align-items:center;gap:12px;padding:14px 20px;border-radius:12px;background:var(--gradient);color:#fff;font-weight:700;border:none;cursor:pointer;box-shadow:0 8px 20px rgba(43,109,246,0.18);transform-origin:center;transition:transform .18s ease, filter .18s ease}
-    .cta:hover{transform:scale(1.04);filter:brightness(1.05)}
-
-    .secondary-cta{background:transparent;border:2px solid rgba(91,33,182,0.08);padding:12px 16px;border-radius:12px}
-
-
-    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.8));border-radius:18px;padding:18px;box-shadow:var(--card-shadow);}
-
-
-    .bg-shapes{position:absolute;inset:0;pointer-events:none;z-index:0}
-    .shape{position:absolute;will-change:transform;opacity:0.14;filter:blur(28px)}
-
-
-    .scroll-indicator{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:12px}
-    .scroll-indicator .dot{width:14px;height:26px;border-radius:10px;border:2px solid rgba(91,33,182,0.16);display:flex;align-items:flex-start;justify-content:center;padding:3px}
-    .scroll-indicator .dot::after{content:'';width:6px;height:6px;border-radius:99px;background:var(--accent);animation:bounce 1.8s infinite}
-    @keyframes bounce{0%{transform:translateY(0)}50%{transform:translateY(8px)}100%{transform:translateY(0)}}
-
-
-    main{padding:40px 24px}
-    section{padding:80px 0;border-top:1px solid rgba(15,23,42,0.03)}
-    .container{max-width:1200px;margin:0 auto}
-
-     .tracks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-     .track{background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(251,246,255,0.8));padding:20px;border-radius:14px;box-shadow:var(--card-shadow);position:relative;overflow:hidden;min-height:160px;transition:all .3s ease;backdrop-filter:blur(8px)}
-     .track .title{font-weight:700;color:var(--accent)}
-     .track p{color:var(--muted);margin-top:8px}
-     .track .more{position:absolute;inset:auto 12px 12px 12px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);text-align:center;transform:translateY(8px);opacity:0;transition:all .28s;box-shadow:0 4px 20px rgba(91,33,182,0.15);border:1px solid rgba(91,33,182,0.1)}
-     .track:hover{transform:translateY(-8px);background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(251,246,255,0.9))}
-     .track:hover .more{transform:translateY(0);opacity:1}
-
-    .timeline-wrap{overflow-x:auto;padding:20px 6px}
-    .timeline{display:flex;gap:36px;align-items:center;padding:30px}
-    .milestone{min-width:220px;background:#fff;border-radius:12px;padding:18px;box-shadow:var(--card-shadow);text-align:center;transform-origin:center}
-    .milestone .dot{width:14px;height:14px;border-radius:99px;background:var(--accent);margin:8px auto}
-    .timeline-line{height:6px;background:linear-gradient(90deg,rgba(91,33,182,0.25),rgba(43,109,246,0.25));border-radius:6px;flex:1;margin:0 -12px}
-     .help-card{background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(251,246,255,0.8));border-radius:18px;padding:30px;box-shadow:var(--card-shadow);display:flex;align-items:center;gap:24px;margin-top:24px;backdrop-filter:blur(8px);border:1px solid rgba(91,33,182,0.08)}
-     .help-icon{width:80px;height:80px;border-radius:16px;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:white;font-size:32px;flex-shrink:0}
-     .help-content{flex:1}
-     .help-content h3{margin:0 0 8px 0;color:var(--accent);font-size:1.4rem}
-     .help-content p{margin:0 0 16px 0;color:var(--muted)}
-     .contact-info{display:flex;gap:16px;flex-wrap:wrap}
-     .contact-link{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;background:rgba(91,33,182,0.06);border-radius:10px;color:var(--accent);font-weight:600;transition:all .25s;border:1px solid rgba(91,33,182,0.1)}
-     .contact-link:hover{background:rgba(91,33,182,0.1);transform:translateY(-2px);box-shadow:0 6px 20px rgba(91,33,182,0.15)}
-     .contact-link i{font-size:18px}
-
-
-     .faq .item{border-radius:12px;padding:12px;background:rgba(239,241,255,0.6);margin-bottom:12px}
-     .faq .q{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-     .faq .a{max-height:0;overflow:hidden;transition:max-height .36s ease;padding:0 4px}
-     .faq .a.open{padding-top:10px}
-     .chev{transition:transform .28s}
-
-
-    footer{padding:36px 24px;background:linear-gradient(180deg,rgba(91,33,182,0.03),transparent);border-top:1px solid rgba(15,23,42,0.03)}
-    .socials{display:flex;gap:12px}
-    .socials a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:#fff;box-shadow:var(--card-shadow);transition:transform .18s, box-shadow .18s}
-    .socials a:hover{transform:scale(1.08);box-shadow:0 12px 30px rgba(91,33,182,0.12)}
-
-    .underline-link{position:relative}
-    .underline-link::after{content:'';position:absolute;left:0;right:0;height:2px;background:var(--accent);bottom:-3px;transform:scaleX(0);transform-origin:left;transition:transform .22s}
-    .underline-link:hover::after{transform:scaleX(1)}
-
-
-     #canvas {
-       position: fixed;
-       top: 0;
-       left: 0;
-       width: 100%;
-       height: 100%;
-       pointer-events: none;
-       z-index: 9999;
-     }
- 
-
-     @media (max-width:880px){
-       .hero-inner{grid-template-columns:1fr;}
-       header{padding:10px 14px}
-       .hero{min-height:80vh}
-     }
-
-  </style>
 </head>
- <body>
- 
-
- <canvas id="canvas"></canvas>
- 
- <header id="pageHeader">
+<body>
+<canvas id="canvas"></canvas>
+<header id="pageHeader">
   <div class="nav-inner">
+    
     <div class="brand">
-      <div class="logo">M</div>
+        <img class="logo-front"   src="logo.png" alt="MED-AI-THON Logo">
+      <div class="logo">
+        <div class="owl-container">
+          <div class="flying-owl">
+            <!-- <img src="1755066926123-unscreen.gif" alt="Flying Owl"> -->
+          </div>
+        </div>
+      </div>
       <div>
-        <div style="font-weight:700">Makeathon 2025</div>
+        <div style="font-weight:700">MED-AI-THON 2025</div>
         <div style="font-size:12px;color:var(--muted)">The Ultimate Med-Tech Hackathon</div>
       </div>
     </div>
-
-         <nav style="margin-left:auto">
-       <ul>
-         <li><a href="#tracks">Tracks</a></li>
-         <li><a href="#timeline">Timeline</a></li>
-         <li><a href="#helpdesk">Help Desk</a></li>
-         <li><a href="#faq">FAQ</a></li>
-         <li><a class="underline-link" href="#register">Register</a></li>
-       </ul>
-     </nav>
+    
+    <nav style="margin-left:auto">
+      
+      <ul>
+        <li><a href="#tracks">Tracks</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#helpdesk">Help Desk</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="underline-link" href="#register">Register</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation">
+  <i class="fa-solid fa-bars"></i>
+</button>
   </div>
 </header>
-
-
 <section class="hero">
   <div class="bg-shapes" aria-hidden="true">
     <!-- layered SVG shapes -->
-    <svg class="shape" style="width:480px;left:-80px;top:-40px;transform:rotate(12deg)" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
-      </defs>
-      <g fill="url(#g1)">
-        <circle cx="300" cy="300" r="280" />
-      </g>
-    </svg>
+    <!-- <img src="medai-removebg-preview.png" class="shape" style="width:480px;left:-80px;top:-40px;transform:rotate(12deg);object-fit:contain;" alt="MedAI Logo"> -->
 
-    <svg class="shape" style="width:360px;right:-40px;bottom:-80px;transform:rotate(-12deg)" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
-      </defs>
-      <g fill="url(#g2)">
-        <rect x="40" y="40" width="520" height="520" rx="120" />
-      </g>
-    </svg>
+    <!-- Original Gemini Image -->
+    <!-- <img src="medai-removebg-preview.png" class="hero-right-image" style="width:450px;right:50px;top:80px;object-fit:contain;filter:none;opacity:0.9;" alt="MedAI Logo"> -->
+
+    <!-- Flying Owl Animation sitting above the image -->
+    <div class="hero-owl-container">
+      <div class="hero-flying-owl">
+        <img src="1755066926123-unscreen.gif" alt="Flying Owl with Laptop">
+      </div>
+    </div>
   </div>
-
   <div class="hero-inner container">
     <div>
-      <h1 data-aos="fade-up" data-aos-duration="700">Makeathon 2025 – The Ultimate Med-Tech Hackathon</h1>
+      <h1 data-aos="fade-up" data-aos-duration="700">MED-AI-THON 2025 – The Ultimate Med-Tech Hackathon</h1>
       <p data-aos="fade-up" data-aos-delay="120">Collaborate. Prototype. Inspire. Join designers, product thinkers and engineers for an intensive weekend of Med-Tech problem solving.</p>
-             <div style="display:flex;gap:12px;align-items:center" data-aos="fade-up" data-aos-delay="240">
-         <a href="https://forms.gle/fDmeN4kJwK2U9Jgw7" target="_blank" class="cta" id="registerBtn">Register Now <i style="margin-left:6px" class="fa-solid fa-arrow-right-long"></i></a>
-         <a class="secondary-cta" href="#tracks">Explore Tracks</a>
-       </div>
-
+      <div style="display:flex;gap:12px;align-items:center" data-aos="fade-up" data-aos-delay="240">
+        <a href="https://forms.gle/fDmeN4kJwK2U9Jgw7" target="_blank" class="cta" id="registerBtn">Register Now <i style="margin-left:6px" class="fa-solid fa-arrow-right-long"></i></a>
+        <a class="secondary-cta" href="#tracks">Explore Tracks</a>
+      </div>
       <div style="margin-top:26px;color:var(--muted);font-size:.95rem" data-aos="fade-up" data-aos-delay="350">
         <strong>When:</strong> September 4-6, 2025 &nbsp; • &nbsp; <strong>Where:</strong> Offline at Medical College SRM trichy campus
       </div>
     </div>
-
-    <!-- <aside class="hero-card" data-aos="zoom-in" data-aos-delay="300">
-      <div style="display:flex;align-items:center;gap:12px">
-        <div style="width:56px;height:56px;border-radius:12px;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:white;font-weight:700">UX</div>
-        <div>
-          <div style="font-weight:700">Live Workshops</div>
-          <div style="color:var(--muted);font-size:.95rem">Hands-on sessions with industry mentors</div>
-        </div>
-      </div>
-
-      <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
-        <div style="display:flex;justify-content:space-between;color:var(--muted)"><span>Teams</span><strong>4–6</strong></div>
-        <div style="display:flex;justify-content:space-between;color:var(--muted)"><span>Prizes</span><strong>$8,000</strong></div>
-        <div style="display:flex;justify-content:space-between;color:var(--muted)"><span>Tools</span><strong>Figma, Miro</strong></div>
-      </div>
-    </aside> -->
-
     <div class="scroll-indicator" aria-hidden="true">
       <div>Scroll</div>
       <div class="dot"></div>
     </div>
   </div>
 </section>
-
 <main>
-
   <section id="tracks">
     <div class="container">
       <h2 data-aos="fade-up">Tracks</h2>
       <p data-aos="fade-up" data-aos-delay="80" style="color:var(--muted)">Choose a track that matches your technical expertise — from AI/ML to cybersecurity, web development to blockchain, and more.</p>
-
       <div class="tracks-grid" style="margin-top:22px">
         <div class="track" data-aos="fade-right" data-aos-delay="100">
           <div class="title">AI & Machine Learning</div>
           <p>Build intelligent applications using cutting-edge AI/ML algorithms and frameworks.</p>
           <div class="more">Focus: Python, TensorFlow, PyTorch, NLP, Computer Vision</div>
         </div>
-
         <div class="track" data-aos="fade-left" data-aos-delay="140">
           <div class="title">Web Development</div>
           <p>Create modern, responsive web applications with full-stack development skills.</p>
           <div class="more">Focus: React, Node.js, MongoDB, REST APIs, Cloud Deployment</div>
         </div>
-
         <div class="track" data-aos="fade-right" data-aos-delay="180">
           <div class="title">Cybersecurity</div>
           <p>Develop secure applications and explore ethical hacking techniques.</p>
           <div class="more">Focus: Penetration Testing, Cryptography, Network Security, Secure Coding</div>
         </div>
-
         <div class="track" data-aos="fade-left" data-aos-delay="220">
           <div class="title">Blockchain & Web3</div>
           <p>Build decentralized applications and explore the future of the internet.</p>
           <div class="more">Focus: Smart Contracts, Solidity, DApps, DeFi Protocols</div>
         </div>
-
         <div class="track" data-aos="fade-right" data-aos-delay="260">
           <div class="title">Mobile Development</div>
           <p>Create cross-platform mobile applications with modern development frameworks.</p>
           <div class="more">Focus: React Native, Flutter, Mobile UI/UX, App Store Deployment</div>
         </div>
-
         <div class="track" data-aos="fade-left" data-aos-delay="300">
           <div class="title">Data Science & Analytics</div>
           <p>Transform raw data into actionable insights using advanced analytics techniques.</p>
@@ -270,13 +118,10 @@
       </div>
     </div>
   </section>
-
-
   <section id="timeline">
     <div class="container">
       <h2 data-aos="fade-up">Timeline</h2>
       <p data-aos="fade-up" data-aos-delay="80" style="color:var(--muted)">Plan for the weekend — from kickoff to final demos.</p>
-
       <div class="timeline-wrap" data-aos="fade-up" data-aos-delay="140">
         <div class="timeline" id="timelineRow">
           <div class="milestone" data-tl>
@@ -284,25 +129,19 @@
             <div class="dot"></div>
             <div style="color:var(--muted);margin-top:8px">Aug 18, 2025</div>
           </div>
-
           <div class="timeline-line" aria-hidden="true"></div>
-
           <div class="milestone" data-tl>
             <div style="font-weight:700">Submission opens</div>
             <div class="dot"></div>
             <div style="color:var(--muted);margin-top:8px">21 August, 2025</div>
           </div>
-
           <div class="timeline-line" aria-hidden="true"></div>
-
           <div class="milestone" data-tl>
             <div style="font-weight:700">Submission Closes</div>
             <div class="dot"></div>
             <div style="color:var(--muted);margin-top:8px">28 August, 2025</div>
           </div>
-
           <div class="timeline-line" aria-hidden="true"></div>
-
           <div class="milestone" data-tl>
             <div style="font-weight:700">Selected Team Announcement</div>
             <div class="dot"></div>
@@ -312,7 +151,6 @@
       </div>
     </div>
   </section>
-
   <section id="faq">
     <div class="container">
       <h2 data-aos="fade-up">FAQ</h2>
@@ -324,7 +162,6 @@
           </div>
           <div class="a">Anyone with a passion for developing and creating solutions for medical purpose. Teams of 5 workS best.</div>
         </div>
-
         <div class="item" data-aos="fade-up" data-aos-delay="140">
           <div class="q" data-action="toggle">
             <div><strong>What tools are allowed?</strong></div>
@@ -332,7 +169,6 @@
           </div>
           <div class="a">Use any tool for developing and testing etc...</div>
         </div>
-
         <div class="item" data-aos="fade-up" data-aos-delay="200">
           <div class="q" data-action="toggle">
             <div><strong>Is there a registration fee?</strong></div>
@@ -343,49 +179,42 @@
       </div>
     </div>
   </section>
-
-
-   <section id="helpdesk">
-     <div class="container">
-       <h2 data-aos="fade-up">Need Help?</h2>
-       <p data-aos="fade-up" data-aos-delay="80" style="color:var(--muted)">Our student coordinators are here to assist you with any questions about the hackathon.</p>
-       
-       <div class="help-card" data-aos="fade-up" data-aos-delay="140">
-         <div class="help-icon">
-           <i class="fa-solid fa-headset"></i>
-         </div>
-         <div class="help-content">
-           <h3>Student Coordinator / Help Desk</h3>
-           <p>Get in touch with our team for support and guidance</p>
-           <div class="contact-info">
-             <a href="tel:+918825811765" class="contact-link">
-               <i class="fa-solid fa-phone"></i>
-               <span>+91 88258 11765</span>
-             </a>
-           </div>
-         </div>
-       </div>
-     </div>
-   </section>
-
-
-   <section id="register">
-     <div class="container" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between">
-       <div style="flex:1;min-width:260px">
-         <h2 data-aos="fade-up">Ready to join?</h2>
-         <p data-aos="fade-up" data-aos-delay="80" style="color:var(--muted)">Form your team, pick a track and register. We'll send details and challenge briefs.</p>
-       </div>
-
-       <div style="min-width:240px" data-aos="fade-up" data-aos-delay="160">
-         <a href="https://forms.gle/fDmeN4kJwK2U9Jgw7" target="_blank" class="cta" id="finalRegister">Register Now</a>
-       </div>
-     </div>
-   </section>
+  <section id="helpdesk">
+    <div class="container">
+      <h2 data-aos="fade-up">Need Help?</h2>
+      <p data-aos="fade-up" data-aos-delay="80" style="color:var(--muted)">Our student coordinators are here to assist you with any questions about the hackathon.</p>
+      <div class="help-card" data-aos="fade-up" data-aos-delay="140">
+        <div class="help-icon">
+          <i class="fa-solid fa-headset"></i>
+        </div>
+        <div class="help-content">
+          <h3>Student Coordinator / Help Desk</h3>
+          <p>Get in touch with our team for support and guidance</p>
+          <div class="contact-info">
+            <a href="tel:+918825811765" class="contact-link">
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 88258 11765</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="register">
+    <div class="container" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+      <div style="flex:1;min-width:260px">
+        <h2 data-aos="fade-up">Ready to join?</h2>
+        <p data-aos="fade-up" data-aos-delay="80" style="color:var(--muted)">Form your team, pick a track and register. We'll send details and challenge briefs.</p>
+      </div>
+      <div style="min-width:240px" data-aos="fade-up" data-aos-delay="160">
+        <a href="https://forms.gle/fDmeN4kJwK2U9Jgw7" target="_blank" class="cta" id="finalRegister">Register Now</a>
+      </div>
+    </div>
+  </section>
 </main>
-
 <footer>
   <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
-    <div style="color:var(--muted)">© 2025 Makeathon </div>
+    <div style="color:var(--muted)">© 2025 MED-AI-THON </div>
     <div class="socials">
       <a href="#" aria-label="twitter"><i class="fa-brands fa-twitter"></i></a>
       <a href="#" aria-label="instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -393,113 +222,8 @@
     </div>
   </div>
 </footer>
-
-
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-
-<script>
-
-  window.addEventListener('load', ()=>{
-    document.body.classList.add('loaded');
-    AOS.init({once:true,easing:'ease-in-out',duration:700,offset:100});
-
-
-    gsap.utils.toArray('.shape').forEach((el,i)=>{
-      const dir = (i%2===0)? 1:-1;
-      gsap.to(el,{
-        y: 20 * dir,
-        rotation: 6 * dir,
-        duration: 8 + i*2,
-        repeat: -1,
-        yoyo:true,
-        ease: 'sine.inOut'
-      });
-    });
-
-  
-    const milestones = document.querySelectorAll('[data-tl]');
-    const obs = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{
-        if(e.isIntersecting){
-          gsap.fromTo(e.target,{opacity:0,scale:0.94,y:10},{opacity:1,scale:1,y:0,duration:.6,ease:'back.out(1.1)'});
-          obs.unobserve(e.target);
-        }
-      })
-    },{threshold:.4});
-    milestones.forEach(m=>obs.observe(m));
-
-
-  });
-
-
-  const header = document.getElementById('pageHeader');
-  window.addEventListener('scroll', ()=>{
-    if(window.scrollY>20) header.classList.add('scrolled'); else header.classList.remove('scrolled');
-  });
-
-
-  document.querySelectorAll('.faq .item').forEach(item=>{
-    const q = item.querySelector('[data-action="toggle"]');
-    const a = item.querySelector('.a');
-    const chev = item.querySelector('.chev i');
-    q.addEventListener('click', ()=>{
-      const open = a.classList.toggle('open');
-      if(open){
-        a.style.maxHeight = a.scrollHeight + 'px';
-        gsap.to(chev,{rotate:180,duration:.28,ease:'power2.out'});
-      } else {
-        a.style.maxHeight = 0;
-        gsap.to(chev,{rotate:0,duration:.28,ease:'power2.out'});
-      }
-    });
-  });
-
-
-  document.querySelectorAll('.cta').forEach(btn=>{
-    btn.addEventListener('mouseenter', ()=> gsap.to(btn,{scale:1.03,duration:.18}))
-    btn.addEventListener('mouseleave', ()=> gsap.to(btn,{scale:1,duration:.18}))
-  });
-
-
-  const timelineWrap = document.querySelector('.timeline-wrap');
-  timelineWrap.addEventListener('wheel', (e)=>{
-    if(Math.abs(e.deltaX) < Math.abs(e.deltaY)){
-      e.preventDefault();
-      timelineWrap.scrollLeft += e.deltaY;
-    }
-  },{passive:false});
-
-
-  document.querySelectorAll('.track').forEach((card,i)=>{
-    card.addEventListener('mousemove', e=>{
-      const rX = (e.offsetX - card.clientWidth/2)/30;
-      const rY = (e.offsetY - card.clientHeight/2)/40;
-      card.style.transform = `perspective(800px) rotateX(${ -rY }deg) rotateY(${ rX }deg) translateY(-6px)`;
-    });
-    card.addEventListener('mouseleave', ()=>card.style.transform = 'translateY(0)');
-  });
-
-
-  document.querySelectorAll('a[href^="#"]').forEach(a=>{
-    a.addEventListener('click', (e)=>{
-      const href = a.getAttribute('href');
-      if(href.length>1){
-        e.preventDefault();
-        document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
-      }
-    });
-  });
-
-
-  document.querySelectorAll('.faq .q').forEach(q=>{
-    q.setAttribute('tabindex',0);
-    q.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' ') q.click(); });
-     });
- 
- </script>
- 
- <!-- Cursor Effect Script -->
- <script src="script.js"></script>
- </body>
- </html>
+<script src="script.js"></script>
+</body>
+</html>

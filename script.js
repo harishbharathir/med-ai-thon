@@ -1,189 +1,99 @@
-function n(e) {
-    this.init(e || {});
-}
-
-n.prototype = {
-    init: function (e) {
-        this.phase = e.phase || 0;
-        this.offset = e.offset || 0;
-        this.frequency = e.frequency || 0.001;
-        this.amplitude = e.amplitude || 1;
-    },
-    update: function () {
-        return (
-            (this.phase += this.frequency),
-            (e = this.offset + Math.sin(this.phase) * this.amplitude)
-        );
-    },
-    value: function () {
-        return e;
-    },
-};
-
-function Line(e) {
-    this.init(e || {});
-}
-
-Line.prototype = {
-    init: function (e) {
-        this.spring = e.spring + 0.1 * Math.random() - 0.02;
-        this.friction = E.friction + 0.01 * Math.random() - 0.002;
-        this.nodes = [];
-        for (var t, n = 0; n < E.size; n++) {
-            t = new Node();
-            t.x = pos.x;
-            t.y = pos.y;
-            this.nodes.push(t);
-        }
-    },
-    update: function () {
-        var e = this.spring,
-            t = this.nodes[0];
-        t.vx += (pos.x - t.x) * e;
-        t.vy += (pos.y - t.y) * e;
-        for (var n, i = 0, a = this.nodes.length; i < a; i++)
-            (t = this.nodes[i]),
-            0 < i &&
-            ((n = this.nodes[i - 1]),
-                (t.vx += (n.x - t.x) * e),
-                (t.vy += (n.y - t.y) * e),
-                (t.vx += n.vx * E.dampening),
-                (t.vy += n.vy * E.dampening)),
-            (t.vx *= this.friction),
-            (t.vy *= this.friction),
-            (t.x += t.vx),
-            (t.y += t.vy),
-            (e *= E.tension);
-    },
-    draw: function () {
-        var e,
-            t,
-            n = this.nodes[0].x,
-            i = this.nodes[0].y;
-        ctx.beginPath();
-        ctx.moveTo(n, i);
-        for (var a = 1, o = this.nodes.length - 2; a < o; a++) {
-            e = this.nodes[a];
-            t = this.nodes[a + 1];
-            n = 0.5 * (e.x + t.x);
-            i = 0.5 * (e.y + t.y);
-            ctx.quadraticCurveTo(e.x, e.y, n, i);
-        }
-        e = this.nodes[a];
-        t = this.nodes[a + 1];
-        ctx.quadraticCurveTo(e.x, e.y, t.x, t.y);
-        ctx.stroke();
-        ctx.closePath();
-    },
-};
-
-function onMousemove(e) {
-    function o() {
-        lines = [];
-        for (var e = 0; e < E.trails; e++)
-            lines.push(new Line({ spring: 0.4 + (e / E.trails) * 0.025 }));
-    }
-
-    function c(e) {
-        e.touches
-            ? ((pos.x = e.touches[0].pageX), (pos.y = e.touches[0].pageY))
-            : ((pos.x = e.clientX), (pos.y = e.clientY)),
-            e.preventDefault();
-    }
-
-    function l(e) {
-        1 == e.touches.length &&
-        ((pos.x = e.touches[0].pageX), (pos.y = e.touches[0].pageY));
-    }
-
-    document.removeEventListener('mousemove', onMousemove),
-    document.removeEventListener('touchstart', onMousemove),
-    document.addEventListener('mousemove', c),
-    document.addEventListener('touchmove', c),
-    document.addEventListener('touchstart', l),
-    c(e),
-    o(),
-    render();
-}
-
-function render() {
-    if (ctx.running) {
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-        ctx.globalCompositeOperation = 'source-over';
-        const hue = Math.round(f.update());
-        const colors = [
-          `rgba(255, 0, 100, 0.8)`,      // Pink
-          `rgba(100, 0, 255, 0.8)`,      // Purple
-          `rgba(0, 100, 255, 0.8)`,      // Blue
-          `rgba(0, 255, 100, 0.8)`,      // Green
-          `rgba(255, 255, 0, 0.8)`,      // Yellow
-          `rgba(255, 100, 0, 0.8)`       // Orange
-        ];
-        const colorIndex = Math.floor(hue / 60) % colors.length;
-        ctx.strokeStyle = colors[colorIndex];
-        ctx.lineWidth = 4;
-        for (var e, t = 0; t < E.trails; t++) {
-            (e = lines[t]).update();
-            e.draw();
-        }
-        ctx.frame++;
-        window.requestAnimationFrame(render);
-    }
-}
-
-function resizeCanvas() {
-    ctx.canvas.width = window.innerWidth - 20;
-    ctx.canvas.height = window.innerHeight;
-}
-
-var ctx,
-    f,
-    e = 0,
-    pos = {},
-    lines = [],
-    E = {
-        debug: true,
-        friction: 0.5,
-        trails: 20,
-        size: 50,
-        dampening: 0.25,
-        tension: 0.98,
-    };
-
-function Node() {
-    this.x = 0;
-    this.y = 0;
-    this.vy = 0;
-    this.vx = 0;
-}
-
-const renderCanvas = function () {
-    ctx = document.getElementById('canvas').getContext('2d');
-    ctx.running = true;
-    ctx.frame = 1;
-    f = new n({
-        phase: Math.random() * 2 * Math.PI,
-        amplitude: 85,
-        frequency: 0.0015,
-        offset: 285,
+window.addEventListener('load', ()=>{
+  document.body.classList.add('loaded');
+  AOS.init({once:true,easing:'ease-in-out',duration:700,offset:100});
+  
+  gsap.utils.toArray('.shape').forEach((el,i)=>{
+    const dir = (i%2===0)? 1:-1;
+    gsap.to(el,{
+      y: 20 * dir,
+      rotation: 6 * dir,
+      duration: 8 + i*2,
+      repeat: -1,
+      yoyo:true,
+      ease: 'sine.inOut'
     });
-    document.addEventListener('mousemove', onMousemove);
-    document.addEventListener('touchstart', onMousemove);
-    document.body.addEventListener('orientationchange', resizeCanvas);
-    window.addEventListener('resize', resizeCanvas);
-    window.addEventListener('focus', () => {
-        if (!ctx.running) {
-            ctx.running = true;
-            render();
-        }
-    });
-    window.addEventListener('blur', () => {
-        ctx.running = true;
-    });
-    resizeCanvas();
-};
+  });
+  
+  const milestones = document.querySelectorAll('[data-tl]');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        gsap.fromTo(e.target,{opacity:0,scale:0.94,y:10},{opacity:1,scale:1,y:0,duration:.6,ease:'back.out(1.1)'});
+        obs.unobserve(e.target);
+      }
+    })
+  },{threshold:.4});
+  milestones.forEach(m=>obs.observe(m));
+});
 
-window.onload = function () {
-    renderCanvas();
-};
+const header = document.getElementById('pageHeader');
+window.addEventListener('scroll', ()=>{
+  if(window.scrollY>20) header.classList.add('scrolled'); 
+  else header.classList.remove('scrolled');
+});
+
+document.querySelectorAll('.faq .item').forEach(item=>{
+  const q = item.querySelector('[data-action="toggle"]');
+  const a = item.querySelector('.a');
+  const chev = item.querySelector('.chev i');
+  
+  q.addEventListener('click', ()=>{
+    const open = a.classList.toggle('open');
+    if(open){
+      a.style.maxHeight = a.scrollHeight + 'px';
+      gsap.to(chev,{rotate:180,duration:.28,ease:'power2.out'});
+    } else {
+      a.style.maxHeight = 0;
+      gsap.to(chev,{rotate:0,duration:.28,ease:'power2.out'});
+    }
+  });
+});
+
+document.querySelectorAll('.cta').forEach(btn=>{
+  btn.addEventListener('mouseenter', ()=> gsap.to(btn,{scale:1.03,duration:.18}))
+  btn.addEventListener('mouseleave', ()=> gsap.to(btn,{scale:1,duration:.18}))
+});
+
+const timelineWrap = document.querySelector('.timeline-wrap');
+timelineWrap.addEventListener('wheel', (e)=>{
+  if(Math.abs(e.deltaX) < Math.abs(e.deltaY)){
+    e.preventDefault();
+    timelineWrap.scrollLeft += e.deltaY;
+  }
+},{passive:false});
+
+document.querySelectorAll('.track').forEach((card,i)=>{
+  card.addEventListener('mousemove', e=>{
+    const rX = (e.offsetX - card.clientWidth/2)/30;
+    const rY = (e.offsetY - card.clientHeight/2)/40;
+    card.style.transform = `perspective(800px) rotateX(${ -rY }deg) rotateY(${ rX }deg) translateY(-6px)`;
+  });
+  card.addEventListener('mouseleave', ()=>card.style.transform = 'translateY(0)');
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    const href = a.getAttribute('href');
+    if(href.length>1){
+      e.preventDefault();
+      document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+});
+
+document.querySelectorAll('.faq .q').forEach(q=>{
+  q.setAttribute('tabindex',0);
+  q.addEventListener('keydown', e=>{ 
+    if(e.key === 'Enter' || e.key === ' ') q.click(); 
+  });
+});
+
+
+/*newly added */
+
+const navToggle = document.querySelector("nav");
+const navList = document.querySelector("nav ul");
+
+navToggle.addEventListener("click", () => {
+  navList.classList.toggle("open");
+});
